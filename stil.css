@@ -1,0 +1,254 @@
+/* Tema değişkenleri */
+:root {
+  --ton: 55;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 60% 25%);
+  --ana-acik: hsl(var(--ton) 45% 95%);
+  --arka-plan: #f7f7f7;
+  --kart-arka: #ffffff;
+  --metin: #222222;
+  --ikincil-metin: #555555;
+  --kenar: #dddddd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background-color: var(--arka-plan);
+}
+
+header {
+  background-color: var(--ana);
+  color: #ffffff;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  color: var(--ana);
+  margin-top: 0;
+}
+
+.bolum-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-baslik h2 {
+  margin: 0;
+}
+
+#liste-sayisi {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  background-color: var(--ana-acik);
+  color: var(--ana-koyu);
+  border: 1px solid var(--ana);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.suzgecler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.suzgec-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 200px;
+}
+
+.suzgec-grup label,
+.form-grup label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #ffffff;
+}
+
+#durum {
+  font-size: 0.95rem;
+  color: var(--ikincil-metin);
+  margin-bottom: 1rem;
+}
+
+#durum[data-durum="hata"] {
+  color: #b00020;
+  font-weight: 600;
+}
+
+/* Duyarlı ilan ızgarası (mobile-first) */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  #ilanlar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  #ilanlar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kart {
+  background-color: var(--kart-arka);
+  border: 1px solid var(--kenar);
+  border-top: 4px solid var(--ana);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kart h3 {
+  margin: 0;
+  color: var(--ana);
+  font-size: 1.1rem;
+}
+
+.kart p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.basvur {
+  margin-top: auto;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--ana);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.basvur:hover {
+  background-color: var(--ana-koyu);
+}
+
+/* Başvuru formu */
+#basvuru {
+  background-color: var(--kart-arka);
+  border: 1px solid var(--kenar);
+  border-radius: 8px;
+  padding: 1.25rem;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.onay-grup {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.onay-grup label {
+  font-weight: 400;
+}
+
+#basvuru button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--ana);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#basvuru button[type="submit"]:hover {
+  background-color: var(--ana-koyu);
+}
+
+#basvuru-ileti {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--ana-koyu);
+}
+
+footer {
+  text-align: center;
+  padding: 1.25rem;
+  border-top: 1px solid var(--kenar);
+  color: var(--ikincil-metin);
+  font-size: 0.9rem;
+}
